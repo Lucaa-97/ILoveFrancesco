@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Prenotazione</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Prenota i tuoi piatti</h1>
+
+<form onsubmit="inviaWhatsApp(); return false;">
+
+    <label>Nome:</label><br>
+    <input type="text" id="nome" required><br><br>
+
+    <label>Telefono:</label><br>
+    <input type="text" id="telefono" required><br><br>
+
+    <label>Piatto:</label><br>
+    <select id="piatto">
+        <option>Insalata fresca</option>
+        <option>Macedonia</option>
+        <option>Verdure grigliate</option>
+    </select><br><br>
+
+    <label>Quantità:</label><br>
+    <input type="number" id="quantita" required><br><br>
+
+    <button type="submit">Prenota su WhatsApp</button>
+
+</form>
+
+<script>
+function inviaWhatsApp() {
+    let nome = document.getElementById("nome").value;
+    let telefono = document.getElementById("telefono").value;
+    let piatto = document.getElementById("piatto").value;
+    let quantita = document.getElementById("quantita").value;
+
+    let numero = "393453776034"; // ← METTI IL TUO NUMERO
+
+    let messaggio = "Nuova prenotazione:%0A"
+        + "Nome: " + nome + "%0A"
+        + "Telefono: " + telefono + "%0A"
+        + "Piatto: " + piatto + "%0A"
+        + "Quantità: " + quantita;
+
+    let url = "https://wa.me/" + numero + "?text=" + messaggio;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
